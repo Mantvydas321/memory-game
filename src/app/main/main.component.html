@@ -1,0 +1,10 @@
+<div class="flip-card-grid">
+  @for (card of shuffledCards; track card){
+  <div [class]="cardClass()">
+    <div class="flip-card-inner">
+      <div class="flip-card-front" (click)="onCardClick(card)" [ngStyle]="{ 'background-position': card.position }"></div>
+      <div class="flip-card-back" (click)="onCardClick(card)" [ngStyle]="{ 'background-position': card.position }"></div>
+    </div>
+  </div>
+  }
+</div>
