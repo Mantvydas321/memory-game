@@ -1,5 +1,20 @@
-<div class="grid">
+<div [class]="gridclass()">
   @for (card of cards; track card.id) {
-    <app-card [card]="card" ></app-card>
+    <app-card [card]="card" (click)="onClick(card)" ></app-card>
   }
 </div>
+
+  <div id="popup1" class="overlay" [style.visibility]="gameWon ? 'visible' : 'hidden'" [style.opacity]="gameWon ? '1' : '0'">
+    <div class="popup">
+      <h2>Great job! You won the game!</h2>
+      <div class="content">
+        <button (click)="playAgain()">Play Again</button>
+      </div>
+    </div>
+  </div>
+
+@if (count == 0) {
+  <app-card-dialog (cardCountSelected)="onCardCountSelected($event)"></app-card-dialog>
+}
+
+

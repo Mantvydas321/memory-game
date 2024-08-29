@@ -1,0 +1,8 @@
+<dialog #dialog open>
+  <p>How many cards do you want to play with?</p>
+  <form method="dialog">
+    <button type="button" (click)="selectCardCount(16); dialog.close()">16 Cards</button>
+    <button type="button" (click)="selectCardCount(36); dialog.close()">36 Cards</button>
+    <button type="button" (click)="selectCardCount(50); dialog.close()">50 Cards</button>
+  </form>
+</dialog>
